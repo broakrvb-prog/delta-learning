@@ -76,7 +76,7 @@ export const level3: Course[] = [
         id: '3s-ad-ex2',
         type: 'saisie',
         difficulty: 'moyen',
-        prompt: 'Développe et réduis $(x + 2)(x + 3)$. Écris ta réponse sous la forme x^2+5x+6.',
+        prompt: 'Développe et réduis $(x + 2)(x + 3)$. Écris ta réponse sous la forme $x^2 + 5x + 6$.',
         answer: 'x^2+5x+6',
         accept: ['x2+5x+6', 'x²+5x+6', 'x^2 + 5x + 6', 'x^2+3x+2x+6'],
         placeholder: 'x^2+…',
