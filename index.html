@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fd" />
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('mf-theme');
+        } catch (error) {
+          theme = null;
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0f1226' : '#f7f8fd');
+      })();
+    </script>
+    <meta
+      name="description"
+      content="ΔΕLTA : cours, exercices corrigés, examens et assistant DELTA pour réviser les mathématiques au secondaire, à ton rythme."
+    />
+    <title>ΔΕLTA · Les maths deviennent faciles</title>
+    <script type="module" crossorigin src="./assets/index-DOn4AIyF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXXt7CCk.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
