@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { categoryInfo, levelInfo, useMeta } from '../lib/meta';
 import type { CourseProgress, ProgressData } from '../lib/types';
 import { ProgressBar } from '../components/ProgressBar';
+import { MathText } from '../components/MathText';
 
 function ChapterList({ chapters, empty, tone }: { chapters: CourseProgress[]; empty: string; tone: 'good' | 'warn' }) {
   if (!chapters.length) return <p className="muted">{empty}</p>;
@@ -196,7 +197,7 @@ export function Dashboard() {
                     <span className={`history-dot ${attempt.correct ? 'ok' : 'ko'}`} aria-hidden="true" />
                     <div>
                       <strong>{attempt.courseTitle}</strong>
-                      <small>{attempt.prompt}</small>
+                      <small><MathText text={attempt.prompt} /></small>
                     </div>
                     <span className="history-date">{formatDate(attempt.createdAt)}</span>
                   </li>

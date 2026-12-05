@@ -4,6 +4,7 @@ import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { categoryInfo, useMeta } from '../lib/meta';
 import type { CourseProgress } from '../lib/types';
+import { MathText } from '../components/MathText';
 
 export function Favorites() {
   const { user, loading: authLoading } = useAuth();
@@ -74,7 +75,7 @@ export function Favorites() {
                     <span className="badge badge-level">{favorite.level}e sec.</span>
                   </div>
                   <h3>{favorite.title}</h3>
-                  <p>{favorite.subtitle}</p>
+                  <p><MathText text={favorite.subtitle} /></p>
                   <div className="course-card-footer">
                     <span>{info?.label}</span>
                     <span>{favorite.exerciseCount} exercices →</span>

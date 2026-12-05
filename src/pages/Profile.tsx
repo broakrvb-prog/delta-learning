@@ -4,6 +4,7 @@ import { api, errorMessage, formatDate } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { levelInfo, useMeta } from '../lib/meta';
 import type { Level, ProgressData } from '../lib/types';
+import { MathText } from '../components/MathText';
 
 interface HistoryAttempt {
   id: number;
@@ -155,7 +156,7 @@ export function Profile() {
                     <span className={`history-dot ${attempt.correct ? 'ok' : 'ko'}`} aria-hidden="true" />
                     <div>
                       <strong>{attempt.courseTitle}</strong>
-                      <small>{attempt.prompt}</small>
+                      <small><MathText text={attempt.prompt} /></small>
                       <small className="history-answer">Réponse : {attempt.answer || '—'}</small>
                     </div>
                     <span className="history-date">{formatDate(attempt.createdAt)}</span>
