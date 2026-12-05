@@ -1,0 +1,651 @@
+import type { Course } from '../types.js';
+
+export const level3: Course[] = [
+  {
+    id: '3s-algebre-developper-factoriser',
+    level: 3,
+    category: 'algebre',
+    title: 'Développer et factoriser',
+    subtitle: 'Passer d’un produit à une somme, et inversement',
+    duration: 30,
+    intro:
+      "Développer consiste à transformer un produit en somme ; factoriser consiste à transformer une somme en produit. Ces deux opérations sont au cœur de l’algèbre : elles permettent de simplifier des expressions, de résoudre des équations et d’étudier des fonctions.",
+    objectives: [
+      'Développer avec la simple et la double distributivité',
+      'Factoriser avec un facteur commun',
+      'Contrôler un développement par un test numérique',
+    ],
+    sections: [
+      {
+        heading: 'Développer',
+        body: [
+          "La simple distributivité : $k(a + b) = ka + kb$. Ainsi $3(2x + 5) = 6x + 15$.",
+          "La double distributivité : $(a + b)(c + d) = ac + ad + bc + bd$. Chaque terme du premier facteur multiplie chaque terme du second.",
+        ],
+      },
+      {
+        heading: 'Factoriser',
+        body: [
+          "Factoriser, c’est mettre en évidence un facteur commun : $6x + 9 = 3(2x + 3)$ car 3 divise 6 et 9.",
+          "Le facteur commun peut être une expression : $x(x + 5) + 3(x + 5) = (x + 5)(x + 3)$.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Simple distributivité', latex: 'k(a + b) = ka + kb' },
+      { label: 'Double distributivité', latex: '(a+b)(c+d) = ac + ad + bc + bd' },
+      { label: 'Factorisation', latex: 'ka + kb = k(a + b)' },
+    ],
+    examples: [
+      {
+        title: 'Développer $(x + 2)(x + 3)$',
+        steps: [
+          { text: 'On distribue : $x \\cdot x + x \\cdot 3 + 2 \\cdot x + 2 \\cdot 3$.' },
+          { text: 'On obtient $x^2 + 3x + 2x + 6$.' },
+          { text: 'On réduit : $x^2 + 5x + 6$.' },
+          { text: 'Test avec $x = 1$ : $(3)(4) = 12$ et $1 + 5 + 6 = 12$. C’est cohérent.' },
+        ],
+      },
+      {
+        title: 'Factoriser $x^2 + 5x$',
+        steps: [
+          { text: 'Les deux termes contiennent $x$ : c’est le facteur commun.' },
+          { text: '$x^2 = x \\cdot x$ et $5x = 5 \\cdot x$.' },
+          { text: 'On met $x$ en évidence : $x(x + 5)$.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Développer = transformer un produit en somme.',
+      'Factoriser = transformer une somme en produit.',
+      'Chaque terme d’une parenthèse doit être multiplié.',
+      'Un test numérique permet de vérifier un calcul littéral.',
+    ],
+    exercises: [
+      {
+        id: '3s-ad-ex1',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: 'Développe $3(2x + 5)$.',
+        choices: ['$6x + 5$', '$6x + 15$', '$6x + 8$', '$5x + 8$'],
+        correctIndex: 1,
+        hint: 'Multiplie 3 par chacun des deux termes.',
+        solution: ['$3 \\times 2x = 6x$ et $3 \\times 5 = 15$.', 'Donc $3(2x + 5) = 6x + 15$.'],
+      },
+      {
+        id: '3s-ad-ex2',
+        type: 'saisie',
+        difficulty: 'moyen',
+        prompt: 'Développe et réduis $(x + 2)(x + 3)$. Écris ta réponse sous la forme x^2+5x+6.',
+        answer: 'x^2+5x+6',
+        accept: ['x2+5x+6', 'x²+5x+6', 'x^2 + 5x + 6', 'x^2+3x+2x+6'],
+        placeholder: 'x^2+…',
+        hint: 'Utilise la double distributivité, puis regroupe les termes en $x$.',
+        solution: [
+          '$(x+2)(x+3) = x^2 + 3x + 2x + 6$.',
+          'On réduit : $x^2 + 5x + 6$.',
+          'Vérification avec $x = 1$ : $3 \\times 4 = 12$ et $1 + 5 + 6 = 12$.',
+        ],
+      },
+      {
+        id: '3s-ad-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Factorise $6x + 9$.',
+        choices: ['$3(2x + 3)$', '$3(2x + 9)$', '$6(x + 3)$', '$3x(2 + 3)$'],
+        correctIndex: 0,
+        hint: 'Cherche le plus grand diviseur commun à 6 et 9.',
+        solution: ['$\\text{PGCD}(6, 9) = 3$.', '$6x + 9 = 3 \\times 2x + 3 \\times 3 = 3(2x + 3)$.', 'En développant à nouveau, on retrouve bien $6x + 9$.'],
+      },
+      {
+        id: '3s-ad-ex4',
+        type: 'saisie',
+        difficulty: 'difficile',
+        prompt: 'Factorise $x^2 + 5x$.',
+        answer: 'x(x+5)',
+        accept: ['x*(x+5)', '(x+5)x', 'x(x + 5)'],
+        placeholder: '…(…)',
+        hint: 'Quel facteur est présent dans les deux termes ?',
+        solution: ['$x^2 = x \\cdot x$ et $5x = 5 \\cdot x$.', 'Le facteur commun est $x$.', '$x^2 + 5x = x(x + 5)$.'],
+      },
+    ],
+  },
+  {
+    id: '3s-fonctions-lineaires',
+    level: 3,
+    category: 'fonctions',
+    title: 'Les fonctions linéaires',
+    subtitle: 'Comprendre $f(x) = ax$ et sa droite',
+    duration: 30,
+    intro:
+      "Une fonction linéaire associe à chaque nombre $x$ le nombre $ax$, où $a$ est un nombre fixé. Elle traduit une situation de proportionnalité : doubler $x$ double $f(x)$. Sa représentation graphique est une droite qui passe par l’origine du repère.",
+    objectives: [
+      'Calculer une image et un antécédent',
+      'Reconnaître une situation de proportionnalité',
+      'Relier le coefficient $a$ à l’inclinaison de la droite',
+    ],
+    sections: [
+      {
+        heading: 'Image et antécédent',
+        body: [
+          "Pour $f(x) = 3x$, l’image de 4 est $f(4) = 3 \\times 4 = 12$. On dit aussi que 4 est un antécédent de 12.",
+          "Chercher un antécédent, c’est résoudre $ax = y$, donc $x = \\frac{y}{a}$ (avec $a \\neq 0$). L’antécédent de 15 par $f(x)=3x$ est $x = 5$.",
+        ],
+      },
+      {
+        heading: 'La droite et son coefficient',
+        body: [
+          "La représentation graphique de $f(x) = ax$ est une droite passant par l’origine $(0 ; 0)$. Le coefficient $a$ est le **coefficient directeur** : plus il est grand en valeur absolue, plus la droite est pentue.",
+          "Si $a > 0$, la droite monte ; si $a < 0$, elle descend.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Fonction linéaire', latex: 'f(x) = ax' },
+      { label: 'Antécédent', latex: 'ax = y \\Rightarrow x = \\dfrac{y}{a} \\quad (a \\neq 0)' },
+      { label: 'Proportionnalité', latex: '\\dfrac{f(x)}{x} = a \\quad (x \\neq 0)' },
+    ],
+    examples: [
+      {
+        title: 'Image et antécédent',
+        steps: [
+          { text: 'Soit $f(x) = -2x$.' },
+          { text: 'Image de 3 : $f(3) = -2 \\times 3 = -6$.' },
+          { text: 'Antécédent de 8 : on résout $-2x = 8$, donc $x = -4$.' },
+        ],
+      },
+      {
+        title: 'Retrouver le coefficient',
+        steps: [
+          { text: 'Une fonction linéaire vérifie $f(4) = 10$.' },
+          { text: 'On sait que $f(x) = ax$ et $f(4) = 4a = 10$.' },
+          { text: 'Donc $a = 2{,}5$ et $f(x) = 2{,}5x$.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Une fonction linéaire traduit une proportionnalité.',
+      'Sa droite passe toujours par l’origine.',
+      '$a > 0$ : la droite monte ; $a < 0$ : elle descend.',
+      'Un nombre n’a qu’une image, mais peut avoir un seul antécédent (si $a \\neq 0$).',
+    ],
+    exercises: [
+      {
+        id: '3s-fl-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Soit $f(x) = 3x$. Quelle est l’image de 4 ?',
+        answer: 12,
+        placeholder: 'f(4) = …',
+        hint: 'Remplace $x$ par 4.',
+        solution: ['$f(4) = 3 \\times 4 = 12$.'],
+      },
+      {
+        id: '3s-fl-ex2',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: 'Soit $f(x) = -2x$. Quelle est l’image de 3 ?',
+        choices: ['$6$', '$-6$', '$-1$', '$1{,}5$'],
+        correctIndex: 1,
+        hint: 'Multiplie −2 par 3.',
+        solution: ['$f(3) = -2 \\times 3 = -6$.'],
+      },
+      {
+        id: '3s-fl-ex3',
+        type: 'saisie',
+        difficulty: 'moyen',
+        prompt: 'Soit $f(x) = 2x$. Quel est l’antécédent de 10 ?',
+        answer: '5',
+        accept: ['x=5'],
+        placeholder: 'x = …',
+        hint: 'Résous $2x = 10$.',
+        solution: ['On résout $2x = 10$.', '$x = \\frac{10}{2} = 5$.', 'Vérification : $f(5) = 10$.'],
+      },
+      {
+        id: '3s-fl-ex4',
+        type: 'qcm',
+        difficulty: 'difficile',
+        prompt: 'Quelle fonction linéaire associe 4 à 10 ?',
+        choices: ['$f(x) = 0{,}4x$', '$f(x) = 2{,}5x$', '$f(x) = 6x$', '$f(x) = x + 6$'],
+        correctIndex: 1,
+        hint: 'Cherche $a$ tel que $4a = 10$.',
+        solution: ['$f(x) = ax$ et $f(4) = 4a = 10$.', '$a = \\frac{10}{4} = 2{,}5$.', 'Donc $f(x) = 2{,}5x$.'],
+      },
+    ],
+  },
+  {
+    id: '3s-geometrie-pythagore-thales',
+    level: 3,
+    category: 'geometrie',
+    title: 'Pythagore et Thalès',
+    subtitle: 'Deux théorèmes pour calculer des longueurs',
+    duration: 35,
+    intro:
+      "Le théorème de Pythagore concerne les triangles rectangles : il relie les longueurs des trois côtés. Le théorème de Thalès concerne des droites parallèles coupées par des sécantes : il permet de calculer des longueurs dans des configurations de triangles. Ce sont les deux outils de géométrie les plus utilisés au secondaire.",
+    objectives: [
+      'Appliquer Pythagore pour calculer un côté',
+      'Reconnaître un triangle rectangle',
+      'Appliquer Thalès dans une configuration simple',
+    ],
+    sections: [
+      {
+        heading: 'Le théorème de Pythagore',
+        body: [
+          "Si un triangle est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$ : le carré de l’hypoténuse est la somme des carrés des deux autres côtés.",
+          "Réciproquement, si dans un triangle $BC^2 = AB^2 + AC^2$, alors le triangle est rectangle en $A$. C’est ainsi qu’on vérifie qu’un triangle est rectangle (ou pas).",
+        ],
+      },
+      {
+        heading: 'Le théorème de Thalès',
+        body: [
+          "Si deux droites sont parallèles et coupent deux droites sécantes, alors les rapports de longueurs sont égaux : $\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$ (configuration en triangle).",
+          "La réciproque permet de démontrer que deux droites sont parallèles à partir de l’égalité des rapports.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Pythagore', latex: 'BC^2 = AB^2 + AC^2' },
+      { label: 'Thalès', latex: '\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}' },
+    ],
+    examples: [
+      {
+        title: 'Calculer l’hypoténuse',
+        steps: [
+          { text: 'Un triangle est rectangle en $A$ avec $AB = 3$ cm et $AC = 4$ cm.' },
+          { text: '$BC^2 = 3^2 + 4^2 = 9 + 16 = 25$.' },
+          { text: '$BC = \\sqrt{25} = 5$ cm.' },
+        ],
+      },
+      {
+        title: 'Calculer un côté de l’angle droit',
+        steps: [
+          { text: 'Un triangle rectangle a une hypoténuse de 13 cm et un côté de 5 cm.' },
+          { text: '$13^2 = 5^2 + x^2$, donc $169 = 25 + x^2$.' },
+          { text: '$x^2 = 144$ et $x = 12$ cm.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Pythagore ne s’applique que dans un triangle rectangle.',
+      'L’hypoténuse est le côté opposé à l’angle droit, le plus long.',
+      'Pour trouver un côté de l’angle droit, on soustrait les carrés.',
+      'Thalès nécessite des droites parallèles.',
+    ],
+    exercises: [
+      {
+        id: '3s-gp-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Un triangle rectangle a des côtés de l’angle droit mesurant 3 cm et 4 cm. Quelle est la longueur de l’hypoténuse ? (en cm)',
+        answer: 5,
+        unit: 'cm',
+        figure: { kind: 'righttriangle', horizontal: '4 cm', vertical: '3 cm', hypotenuse: '?', caption: 'Triangle rectangle : l’hypoténuse est le côté opposé à l’angle droit.' },
+        placeholder: 'Ta réponse',
+        hint: 'Applique $c^2 = a^2 + b^2$.',
+        solution: ['$c^2 = 3^2 + 4^2 = 9 + 16 = 25$.', '$c = \\sqrt{25} = 5$ cm.'],
+      },
+      {
+        id: '3s-gp-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Un triangle rectangle a une hypoténuse de 13 cm et un côté de 5 cm. Quelle est la longueur de l’autre côté ? (en cm)',
+        answer: 12,
+        unit: 'cm',
+        placeholder: 'Ta réponse',
+        hint: 'Soustrais les carrés : $13^2 - 5^2$.',
+        solution: ['$13^2 = 5^2 + x^2$, donc $169 = 25 + x^2$.', '$x^2 = 144$ et $x = 12$ cm.'],
+      },
+      {
+        id: '3s-gp-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Le triangle de côtés 6 cm, 8 cm et 10 cm est-il rectangle ?',
+        choices: ['Oui, en le sommet opposé au côté de 10 cm', 'Non', 'Oui, mais on ne peut pas savoir où', 'Il est équilatéral'],
+        correctIndex: 0,
+        hint: 'Compare $10^2$ à $6^2 + 8^2$.',
+        solution: ['$6^2 + 8^2 = 36 + 64 = 100$ et $10^2 = 100$.', 'L’égalité de Pythagore est vérifiée : le triangle est rectangle.', 'L’hypoténuse est le côté de 10 cm, donc l’angle droit est opposé à ce côté.'],
+      },
+      {
+        id: '3s-gp-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Un triangle rectangle a des côtés de l’angle droit de 6 cm et 8 cm. Quel est son périmètre ? (en cm)',
+        answer: 24,
+        unit: 'cm',
+        placeholder: 'Ta réponse',
+        hint: 'Calcule d’abord l’hypoténuse.',
+        solution: ['Hypoténuse : $\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$ cm.', 'Périmètre : $6 + 8 + 10 = 24$ cm.'],
+      },
+    ],
+  },
+  {
+    id: '3s-equations-problemes',
+    level: 3,
+    category: 'equations',
+    title: 'Mettre un problème en équation',
+    subtitle: 'Traduire une situation réelle en langage mathématique',
+    duration: 30,
+    intro:
+      "Beaucoup de problèmes se résolvent en trois étapes : choisir l’inconnue, traduire l’énoncé par une équation, puis résoudre et vérifier. La difficulté principale n’est pas le calcul, mais la traduction de la phrase en mathématiques.",
+    objectives: [
+      'Choisir et nommer l’inconnue',
+      'Traduire un énoncé par une équation',
+      'Vérifier que la solution répond à la question',
+    ],
+    sections: [
+      {
+        heading: 'Méthode en quatre étapes',
+        body: [
+          "1. Choisir l’inconnue : « soit $x$ le nombre cherché ». 2. Traduire l’énoncé. 3. Résoudre l’équation. 4. Vérifier et rédiger la réponse avec une unité.",
+          "Exemple : « Le double d’un nombre augmenté de 7 vaut 19. » Traduction : $2x + 7 = 19$, d’où $2x = 12$ et $x = 6$.",
+        ],
+      },
+      {
+        heading: 'Les pièges classiques',
+        body: [
+          "« Augmenté de 3 » s’écrit $+3$, mais « le triple de la somme de $x$ et de 3 » s’écrit $3(x+3)$ : les parenthèses changent tout.",
+          "Pour un âge, une augmentation de 5 ans s’écrit $x + 5$ ; pour un prix augmenté de 5 %, il faut multiplier.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Somme de deux consécutifs', latex: 'x + (x + 1)' },
+      { label: 'Périmètre d’un rectangle', latex: '2(L + l)' },
+      { label: 'Âge dans $n$ ans', latex: 'x + n' },
+    ],
+    examples: [
+      {
+        title: 'Le rectangle',
+        steps: [
+          { text: 'Un rectangle a un périmètre de 34 cm. Sa longueur mesure 5 cm de plus que sa largeur.' },
+          { text: 'Soit $l$ la largeur ; la longueur vaut $l + 5$.' },
+          { text: 'Périmètre : $2(l + l + 5) = 4l + 10 = 34$, donc $4l = 24$ et $l = 6$ cm.' },
+          { text: 'La longueur vaut 11 cm. Vérification : $2 \\times (6 + 11) = 34$.' },
+        ],
+      },
+      {
+        title: 'Les âges',
+        steps: [
+          { text: 'Marc a trois fois l’âge de Léa. Dans 5 ans, il aura deux fois l’âge de Léa.' },
+          { text: 'Soit $x$ l’âge de Léa ; Marc a $3x$. Dans 5 ans : $3x + 5 = 2(x + 5)$.' },
+          { text: '$3x + 5 = 2x + 10$, donc $x = 5$.' },
+          { text: 'Léa a 5 ans et Marc 15 ans. Vérification : dans 5 ans, 20 = 2 × 10.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Toujours définir l’inconnue avant de commencer.',
+      'Les parenthèses traduisent les groupes de mots.',
+      'Vérifier la solution dans l’énoncé, pas seulement dans l’équation.',
+      'Terminer par une phrase réponse avec l’unité.',
+    ],
+    exercises: [
+      {
+        id: '3s-ep-ex1',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: '« Le triple d’un nombre diminué de 7 vaut 14. » Quelle équation traduit cet énoncé ?',
+        choices: ['$3x - 7 = 14$', '$3(x - 7) = 14$', '$3x + 7 = 14$', '$x^3 - 7 = 14$'],
+        correctIndex: 0,
+        hint: 'Le triple de $x$ est $3x$ ; « diminué de 7 » signifie « − 7 ».',
+        solution: ['Le triple de $x$ : $3x$.', 'Diminué de 7 : $3x - 7$.', 'L’équation est $3x - 7 = 14$ (solution : $x = 7$).'],
+      },
+      {
+        id: '3s-ep-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'La somme de deux entiers consécutifs vaut 45. Quel est le plus petit de ces deux nombres ?',
+        answer: 22,
+        placeholder: 'Ta réponse',
+        hint: 'Écris $x + (x + 1) = 45$.',
+        solution: ['$x + (x+1) = 45$', '$2x + 1 = 45$', '$2x = 44$, donc $x = 22$.', 'Les nombres sont 22 et 23 ; on vérifie $22 + 23 = 45$.'],
+      },
+      {
+        id: '3s-ep-ex3',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Un rectangle a un périmètre de 34 cm. Sa longueur mesure 5 cm de plus que sa largeur. Quelle est la largeur ? (en cm)',
+        answer: 6,
+        unit: 'cm',
+        placeholder: 'Ta réponse',
+        hint: 'Pose $l$ la largeur, $l + 5$ la longueur, et écris le périmètre.',
+        solution: [
+          '$2\\left(l + (l + 5)\\right) = 34$.',
+          '$4l + 10 = 34$, donc $4l = 24$ et $l = 6$.',
+          'La largeur vaut 6 cm (et la longueur 11 cm).',
+        ],
+      },
+      {
+        id: '3s-ep-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Marc a trois fois l’âge de Léa. Dans 5 ans, il aura deux fois l’âge de Léa. Quel âge a Léa aujourd’hui ?',
+        answer: 5,
+        unit: 'ans',
+        placeholder: 'Ta réponse',
+        hint: 'Écris $3x + 5 = 2(x + 5)$.',
+        solution: [
+          'Soit $x$ l’âge de Léa ; Marc a $3x$.',
+          '$3x + 5 = 2(x + 5) = 2x + 10$.',
+          '$x = 5$. Léa a 5 ans, Marc en a 15.',
+          'Vérification dans 5 ans : 20 ans et 10 ans, et $20 = 2 \\times 10$.',
+        ],
+      },
+    ],
+  },
+  {
+    id: '3s-pourcentages-evolutions',
+    level: 3,
+    category: 'pourcentages',
+    title: 'Augmentations et diminutions',
+    subtitle: 'Le coefficient multiplicateur et les évolutions successives',
+    duration: 30,
+    intro:
+      "Augmenter un prix de 12 %, le baisser de 30 %, enchaîner deux variations : ces situations se traitent efficacement avec les coefficients multiplicateurs, qui transforment les additions de pourcentages en multiplications.",
+    objectives: [
+      'Traduire une variation par un coefficient',
+      'Calculer un prix après une ou plusieurs variations',
+      'Retrouver un prix initial',
+    ],
+    sections: [
+      {
+        heading: 'Le coefficient multiplicateur',
+        body: [
+          "Augmenter de $p\\,\\%$, c’est multiplier par $1 + \\frac{p}{100}$. Augmenter de 12 %, c’est multiplier par 1,12.",
+          "Diminuer de $p\\,\\%$, c’est multiplier par $1 - \\frac{p}{100}$. Une remise de 30 % revient à payer 70 %, donc à multiplier par 0,7.",
+        ],
+      },
+      {
+        heading: 'Évolutions successives',
+        body: [
+          "Pour deux variations successives, on multiplie les coefficients : une hausse de 20 % puis une baisse de 20 % donne $1{,}2 \\times 0{,}8 = 0{,}96$, soit une baisse de 4 %.",
+          "Pour retrouver le prix initial, on divise par le coefficient global : après une hausse de 25 %, un article coûte 75 €, son prix initial était $75 \\div 1{,}25 = 60$ €.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Augmentation', latex: 'CM = 1 + \\dfrac{p}{100}' },
+      { label: 'Diminution', latex: 'CM = 1 - \\dfrac{p}{100}' },
+      { label: 'Évolutions successives', latex: 'CM_{\\text{global}} = CM_1 \\times CM_2' },
+    ],
+    examples: [
+      {
+        title: 'Deux variations',
+        steps: [
+          { text: 'Un article à 150 € subit une hausse de 20 %, puis une baisse de 20 %.' },
+          { text: 'Coefficient global : $1{,}2 \\times 0{,}8 = 0{,}96$.' },
+          { text: 'Prix final : $150 \\times 0{,}96 = 144$ €.' },
+          { text: 'Le prix a baissé de 4 % au total, et non retrouvé sa valeur initiale.' },
+        ],
+      },
+      {
+        title: 'Retrouver le prix initial',
+        steps: [
+          { text: 'Après une remise de 15 %, on paie 68 €.' },
+          { text: 'On a multiplié le prix initial par $0{,}85$.' },
+          { text: 'Prix initial : $68 \\div 0{,}85 = 80$ €.' },
+          { text: 'Vérification : $80 \\times 0{,}85 = 68$ €.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Une variation se traduit par un coefficient multiplicateur.',
+      'Les coefficients de variations successives se multiplient.',
+      'Pour retrouver une valeur initiale, on divise par le coefficient.',
+      'Une hausse et une baisse du même pourcentage ne s’annulent pas.',
+    ],
+    exercises: [
+      {
+        id: '3s-pe-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Un article coûte 250 €. Son prix augmente de 12 %. Quel est le nouveau prix ? (en euros)',
+        answer: 280,
+        unit: '€',
+        placeholder: 'Ta réponse',
+        hint: 'Multiplie par 1,12.',
+        solution: ['$250 \\times 1{,}12 = 280$ €.', 'Ou : hausse de $250 \\times 0{,}12 = 30$ €, donc $250 + 30 = 280$ €.'],
+      },
+      {
+        id: '3s-pe-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Après une remise de 15 %, un article coûte 68 €. Quel était son prix initial ? (en euros)',
+        answer: 80,
+        unit: '€',
+        placeholder: 'Ta réponse',
+        hint: 'Le prix payé correspond à 85 % du prix initial.',
+        solution: ['$68 \\div 0{,}85 = 80$ €.', 'Vérification : $80 \\times 0{,}85 = 68$ €.'],
+      },
+      {
+        id: '3s-pe-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Un prix augmente de 20 %, puis baisse de 20 %. Globalement, il a :',
+        choices: ['augmenté de 4 %', 'baissé de 4 %', 'retrouvé son prix initial', 'baissé de 40 %'],
+        correctIndex: 1,
+        hint: 'Multiplie $1{,}2$ par $0{,}8$.',
+        solution: ['$1{,}2 \\times 0{,}8 = 0{,}96$.', '$0{,}96 = 1 - 0{,}04$ : le prix a baissé de 4 %.'],
+      },
+      {
+        id: '3s-pe-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Un article coûte 150 €. Il augmente de 20 %, puis baisse de 20 %. Quel est son prix final ? (en euros)',
+        answer: 144,
+        unit: '€',
+        placeholder: 'Ta réponse',
+        hint: 'Calcule le coefficient global $1{,}2 \\times 0{,}8$.',
+        solution: ['$150 \\times 1{,}2 = 180$ € après la hausse.', '$180 \\times 0{,}8 = 144$ € après la baisse.', 'Ou directement : $150 \\times (1{,}2 \\times 0{,}8) = 150 \\times 0{,}96 = 144$ €.'],
+      },
+    ],
+  },
+  {
+    id: '3s-statistiques-mediane',
+    level: 3,
+    category: 'statistiques',
+    title: 'Moyenne pondérée et médiane',
+    subtitle: 'Résumer une série avec des indicateurs complémentaires',
+    duration: 25,
+    intro:
+      "La moyenne tient compte de toutes les valeurs ; la médiane partage la série en deux groupes de même effectif. Comparer ces deux indicateurs permet de mieux comprendre une série statistique, surtout quand elle contient des valeurs extrêmes.",
+    objectives: [
+      'Calculer une moyenne pondérée',
+      'Déterminer la médiane d’une série',
+      'Comparer moyenne et médiane',
+    ],
+    sections: [
+      {
+        heading: 'La moyenne pondérée',
+        body: [
+          "Quand les valeurs ont des coefficients (ou des effectifs), on fait la somme des produits valeur × coefficient, divisée par la somme des coefficients.",
+          "Exemple : notes 8 (coef 1), 12 (coef 2), 16 (coef 2) : $\\frac{8 + 24 + 32}{5} = \\frac{64}{5} = 12{,}8$.",
+        ],
+      },
+      {
+        heading: 'La médiane',
+        body: [
+          "On range les valeurs dans l’ordre croissant. Si l’effectif est impair, la médiane est la valeur du milieu. Si l’effectif est pair, c’est la moyenne des deux valeurs centrales.",
+          "La médiane partage la population en deux : au moins la moitié des valeurs sont inférieures ou égales à la médiane.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Moyenne pondérée', latex: '\\bar{x} = \\dfrac{\\sum n_i x_i}{\\sum n_i}' },
+      { label: 'Médiane (effectif pair)', latex: 'M = \\dfrac{x_{n/2} + x_{n/2 + 1}}{2}' },
+    ],
+    examples: [
+      {
+        title: 'Médiane d’une série de 6 valeurs',
+        steps: [
+          { text: 'Série : 3 ; 7 ; 7 ; 9 ; 12 ; 15.' },
+          { text: 'Elle est déjà rangée et contient 6 valeurs (pair).' },
+          { text: 'Les deux valeurs centrales sont la 3e et la 4e : 7 et 9.' },
+          { text: 'Médiane : $\\frac{7 + 9}{2} = 8$.' },
+        ],
+      },
+      {
+        title: 'Moyenne pondérée',
+        steps: [
+          { text: 'Un élève a 10 (coef 1), 14 (coef 2) et 16 (coef 3).' },
+          { text: 'Somme des produits : $10 + 28 + 48 = 86$.' },
+          { text: 'Somme des coefficients : $1 + 2 + 3 = 6$.' },
+          { text: 'Moyenne : $86 \\div 6 \\approx 14{,}33$.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Une moyenne pondérée tient compte des coefficients.',
+      'La médiane exige de ranger les valeurs.',
+      'La médiane est peu sensible aux valeurs extrêmes.',
+      'Moyenne et médiane peuvent être très différentes.',
+    ],
+    exercises: [
+      {
+        id: '3s-sm-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Quelle est la moyenne pondérée de 8 (coef 1), 12 (coef 2) et 16 (coef 2) ?',
+        answer: 12.8,
+        placeholder: 'Ta réponse',
+        hint: 'Divise la somme des produits par la somme des coefficients.',
+        solution: ['$8 \\times 1 + 12 \\times 2 + 16 \\times 2 = 8 + 24 + 32 = 64$.', '$64 \\div (1 + 2 + 2) = 64 \\div 5 = 12{,}8$.'],
+      },
+      {
+        id: '3s-sm-ex2',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Quelle est la médiane de la série 3 ; 7 ; 7 ; 9 ; 12 ; 15 ?',
+        choices: ['7', '8', '9', '7,5'],
+        correctIndex: 1,
+        hint: 'Il y a 6 valeurs : prends la moyenne des deux valeurs centrales.',
+        solution: ['6 valeurs : les valeurs centrales sont la 3e (7) et la 4e (9).', '$\\frac{7 + 9}{2} = 8$.', 'La médiane est 8.'],
+      },
+      {
+        id: '3s-sm-ex3',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Quelle est la médiane de la série 4 ; 8 ; 9 ; 15 ?',
+        answer: 8.5,
+        placeholder: 'Ta réponse',
+        hint: 'Série de 4 valeurs : moyenne des 2e et 3e valeurs.',
+        solution: ['La série contient 4 valeurs, les deux centrales sont 8 et 9.', '$\\frac{8 + 9}{2} = 8{,}5$.'],
+      },
+      {
+        id: '3s-sm-ex4',
+        type: 'qcm',
+        difficulty: 'difficile',
+        prompt:
+          'Les salaires d’une petite entreprise sont 1 500 €, 1 600 €, 1 700 €, 1 800 € et 8 000 €. Quel indicateur décrit le mieux le salaire « typique » ?',
+        choices: ['La moyenne (2 920 €)', 'La médiane (1 700 €)', 'L’étendue (6 500 €)', 'La somme des salaires'],
+        correctIndex: 1,
+        hint: 'Le salaire de 8 000 € tire fortement la moyenne vers le haut.',
+        solution: [
+          'Moyenne : $\\frac{1500 + 1600 + 1700 + 1800 + 8000}{5} = \\frac{14\\,600}{5} = 2\\,920$ €.',
+          'Médiane : la 3e valeur, soit 1 700 €.',
+          'La médiane est peu sensible au salaire extrême : elle décrit mieux le salaire typique.',
+        ],
+      },
+    ],
+  },
+];

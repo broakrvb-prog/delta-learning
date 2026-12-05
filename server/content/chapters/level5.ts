@@ -1,0 +1,661 @@
+import type { Course } from '../types.js';
+
+export const level5: Course[] = [
+  {
+    id: '5s-fonctions-second-degre',
+    level: 5,
+    category: 'fonctions',
+    title: 'Le second degré et la parabole',
+    subtitle: 'Sommet, forme canonique et sens d’ouverture',
+    duration: 35,
+    intro:
+      "Une fonction du second degré s’écrit $f(x) = ax^2 + bx + c$ avec $a \\neq 0$. Sa courbe est une parabole, tournée vers le haut si $a > 0$ et vers le bas si $a < 0$. Comprendre sa forme permet de résoudre des problèmes d’optimisation : aire maximale, bénéfice maximal, hauteur d’un projectile.",
+    objectives: [
+      'Reconnaître une parabole et son sens d’ouverture',
+      'Calculer les coordonnées du sommet',
+      'Passer de la forme développée à la forme canonique',
+    ],
+    sections: [
+      {
+        heading: 'Le sommet',
+        body: [
+          "Le sommet de la parabole d’équation $y = ax^2 + bx + c$ a pour abscisse $x_S = -\\frac{b}{2a}$.",
+          "On obtient son ordonnée en calculant $f(x_S)$. La forme canonique est $f(x) = a(x - x_S)^2 + y_S$.",
+        ],
+      },
+      {
+        heading: 'Le rôle de $a$',
+        body: [
+          "Plus $|a|$ est grand, plus la parabole est « étroite ». Si $a > 0$, le sommet est un minimum ; si $a < 0$, c’est un maximum.",
+          "L’axe de symétrie est la droite verticale d’équation $x = x_S$.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Forme développée', latex: 'f(x) = ax^2 + bx + c' },
+      { label: 'Abscisse du sommet', latex: 'x_S = -\\dfrac{b}{2a}' },
+      { label: 'Forme canonique', latex: 'f(x) = a(x - x_S)^2 + y_S' },
+    ],
+    examples: [
+      {
+        title: 'Trouver le sommet de $f(x) = x^2 - 4x + 3$',
+        steps: [
+          { text: 'Ici $a = 1$, $b = -4$, $c = 3$.' },
+          { text: '$x_S = -\\frac{-4}{2 \\times 1} = 2$.' },
+          { text: '$y_S = f(2) = 4 - 8 + 3 = -1$.' },
+          { text: 'Le sommet est $(2 ; -1)$ et la parabole s’ouvre vers le haut.' },
+        ],
+      },
+      {
+        title: 'Un maximum',
+        steps: [
+          { text: 'Soit $g(x) = -2(x - 1)^2 + 8$.' },
+          { text: 'Comme $a = -2 < 0$, la parabole s’ouvre vers le bas.' },
+          { text: 'Le sommet est $(1 ; 8)$ : c’est un maximum, atteint pour $x = 1$.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'La courbe est une parabole, symétrique par rapport à la droite $x = x_S$.',
+      '$a > 0$ : sommet = minimum ; $a < 0$ : sommet = maximum.',
+      "$x_S = -\\frac{b}{2a}$ permet de trouver l’extremum.",
+      'La forme canonique met le sommet en évidence.',
+    ],
+    exercises: [
+      {
+        id: '5s-sd-ex1',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: 'Quel est le sommet de la parabole $f(x) = x^2 - 4x + 3$ ?',
+        choices: ['$(2 ; -1)$', '$(-2 ; 15)$', '$(4 ; 3)$', '$(2 ; 3)$'],
+        correctIndex: 0,
+        hint: '$x_S = -\\frac{b}{2a}$ avec $b = -4$ et $a = 1$.',
+        solution: ['$x_S = -\\frac{-4}{2} = 2$.', '$f(2) = 2^2 - 4 \\times 2 + 3 = -1$.', 'Le sommet est $(2 ; -1)$.'],
+      },
+      {
+        id: '5s-sd-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Calcule le discriminant $\\Delta = b^2 - 4ac$ de $x^2 - 5x + 6$.',
+        answer: 1,
+        placeholder: 'Δ = …',
+        hint: '$a = 1$, $b = -5$, $c = 6$.',
+        solution: ['$\\Delta = (-5)^2 - 4 \\times 1 \\times 6$', '$= 25 - 24 = 1$.'],
+      },
+      {
+        id: '5s-sd-ex3',
+        type: 'saisie',
+        difficulty: 'moyen',
+        prompt: 'Quelle est la plus petite solution de l’équation $x^2 - 5x + 6 = 0$ ?',
+        answer: '2',
+        accept: ['x=2'],
+        placeholder: 'Ta réponse',
+        hint: 'Les solutions sont $\\frac{5 \\pm \\sqrt{1}}{2}$.',
+        solution: ['$\\Delta = 1$, donc $\\sqrt{\\Delta} = 1$.', '$x_1 = \\frac{5 - 1}{2} = 2$ et $x_2 = \\frac{5 + 1}{2} = 3$.', 'La plus petite solution est 2.'],
+      },
+      {
+        id: '5s-sd-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Quelle est la valeur maximale de $f(x) = -2(x - 1)^2 + 8$ ?',
+        answer: 8,
+        placeholder: 'Maximum = …',
+        hint: 'Le maximum est l’ordonnée du sommet.',
+        solution: ['La forme est $a(x - x_S)^2 + y_S$ avec $a = -2 < 0$.', 'Le sommet est $(1 ; 8)$ : c’est un maximum.', 'La valeur maximale est donc 8, atteinte pour $x = 1$.'],
+      },
+    ],
+  },
+  {
+    id: '5s-statistiques-ecart-type',
+    level: 5,
+    category: 'statistiques',
+    title: 'Écart-type et dispersion',
+    subtitle: 'Mesurer la façon dont les valeurs s’écartent de la moyenne',
+    duration: 30,
+    intro:
+      "Deux séries peuvent avoir la même moyenne sans se ressembler : dans l’une les valeurs sont serrées, dans l’autre très dispersées. L’écart-type mesure cette dispersion. Il s’exprime dans la même unité que les données et sert en sciences, en économie et en contrôle qualité.",
+    objectives: [
+      'Calculer une moyenne et une variance',
+      'Interpréter un écart-type',
+      'Comparer deux séries de moyennes égales',
+    ],
+    sections: [
+      {
+        heading: 'La démarche',
+        body: [
+          "On calcule d’abord la moyenne $\\bar{x}$, puis chaque écart à la moyenne. Pour éviter que les écarts positifs et négatifs s’annulent, on élève au carré.",
+          "La variance est la moyenne des carrés des écarts : $V = \\frac{1}{n}\\sum (x_i - \\bar{x})^2$. L’écart-type est $\\sigma = \\sqrt{V}$.",
+        ],
+      },
+      {
+        heading: 'Interpréter',
+        body: [
+          "Un écart-type petit signifie que les valeurs sont proches de la moyenne : la série est homogène. Un écart-type grand signale une série hétérogène.",
+          "Si on ajoute la même constante à toutes les valeurs, l’écart-type ne change pas (la série se décale sans se resserrer). Si on multiplie toutes les valeurs par $k > 0$, l’écart-type est multiplié par $k$.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Moyenne', latex: '\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i' },
+      { label: 'Variance', latex: 'V = \\dfrac{1}{n}\\sum_{i=1}^{n} (x_i - \\bar{x})^2' },
+      { label: 'Écart-type', latex: '\\sigma = \\sqrt{V}' },
+    ],
+    examples: [
+      {
+        title: 'Série 2 ; 4 ; 6 ; 8',
+        steps: [
+          { text: 'Moyenne : $\\bar{x} = \\frac{2+4+6+8}{4} = 5$.' },
+          { text: 'Écarts : $-3 ; -1 ; 1 ; 3$, leurs carrés : $9 ; 1 ; 1 ; 9$.' },
+          { text: 'Variance : $\\frac{9+1+1+9}{4} = \\frac{20}{4} = 5$.' },
+          { text: 'Écart-type : $\\sigma = \\sqrt{5} \\approx 2{,}24$.' },
+        ],
+      },
+      {
+        title: 'Comparer deux séries',
+        steps: [
+          { text: 'Série A : 8 ; 9 ; 10 ; 11 ; 12 (moyenne 10).' },
+          { text: 'Série B : 0 ; 5 ; 10 ; 15 ; 20 (moyenne 10).' },
+          { text: 'Les deux moyennes sont égales, mais la série B est beaucoup plus dispersée : son écart-type est plus grand.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'L’écart-type mesure la dispersion autour de la moyenne.',
+      'Il a la même unité que les données.',
+      'Une série homogène a un petit écart-type.',
+      'Décaler toutes les valeurs ne change pas l’écart-type.',
+    ],
+    exercises: [
+      {
+        id: '5s-ec-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Quelle est la moyenne de la série 4 ; 6 ; 8 ; 10 ; 12 ?',
+        answer: 8,
+        placeholder: 'Moyenne = …',
+        hint: 'Additionne puis divise par 5.',
+        solution: ['$4 + 6 + 8 + 10 + 12 = 40$.', '$\\bar{x} = \\frac{40}{5} = 8$.'],
+      },
+      {
+        id: '5s-ec-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Quel est l’écart-type de la série 1 ; 3 ; 5 ; 7 ; 9 ? (arrondis à 0,01)',
+        answer: 2.83,
+        tolerance: 0.01,
+        placeholder: 'σ ≈ …',
+        hint: 'La moyenne vaut 5 ; calcule les carrés des écarts.',
+        solution: [
+          'Moyenne : $\\bar{x} = 5$.',
+          'Écarts : $-4 ; -2 ; 0 ; 2 ; 4$, carrés : $16 ; 4 ; 0 ; 4 ; 16$.',
+          'Variance : $\\frac{40}{5} = 8$.',
+          '$\\sigma = \\sqrt{8} \\approx 2{,}83$.',
+        ],
+      },
+      {
+        id: '5s-ec-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'On ajoute 3 à chaque valeur d’une série. Que devient l’écart-type ?',
+        choices: ['Il augmente de 3', 'Il est multiplié par 3', 'Il ne change pas', 'Il est divisé par 3'],
+        correctIndex: 2,
+        hint: 'La série est seulement décalée : les écarts à la moyenne restent identiques.',
+        solution: ['La moyenne augmente de 3, mais chaque écart $x_i - \\bar{x}$ reste le même.', 'La variance et l’écart-type ne changent donc pas.'],
+      },
+      {
+        id: '5s-ec-ex4',
+        type: 'qcm',
+        difficulty: 'difficile',
+        prompt: 'Deux classes ont une moyenne de 12/20. La classe A a un écart-type de 2, la classe B de 5. Que peut-on dire ?',
+        choices: [
+          'Les résultats de A sont plus homogènes',
+          'Les résultats de B sont plus homogènes',
+          'Les deux classes ont exactement les mêmes notes',
+          'La classe B a une meilleure moyenne',
+        ],
+        correctIndex: 0,
+        hint: 'Un petit écart-type signifie des valeurs proches de la moyenne.',
+        solution: ['La classe A a un écart-type plus faible : ses notes sont plus resserrées autour de 12.', 'La classe B est plus hétérogène, avec des notes plus dispersées, malgré la même moyenne.'],
+      },
+    ],
+  },
+  {
+    id: '5s-trigonometrie-sinus-cosinus',
+    level: 5,
+    category: 'trigonometrie',
+    title: 'Loi des sinus et loi des cosinus',
+    subtitle: 'Résoudre des triangles qui ne sont pas rectangles',
+    duration: 35,
+    intro:
+      "La trigonométrie du triangle rectangle ne suffit pas dès qu’un triangle n’a pas d’angle droit. La loi des sinus et la loi des cosinus permettent alors de calculer côtés et angles à partir de trois données bien choisies.",
+    objectives: [
+      'Utiliser la loi des sinus',
+      'Utiliser la loi des cosinus',
+      'Choisir la bonne loi selon les données',
+    ],
+    sections: [
+      {
+        heading: 'La loi des sinus',
+        body: [
+          "Dans un triangle quelconque, les longueurs des côtés sont proportionnelles aux sinus des angles opposés : $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$.",
+          "Elle est pratique quand on connaît un côté et son angle opposé, plus un autre angle ou côté.",
+        ],
+      },
+      {
+        heading: 'La loi des cosinus',
+        body: [
+          "$c^2 = a^2 + b^2 - 2ab\\cos C$ : c’est une généralisation du théorème de Pythagore. Si $C = 90°$, $\\cos C = 0$ et on retrouve $c^2 = a^2 + b^2$.",
+          "On l’utilise quand on connaît deux côtés et l’angle compris, ou les trois côtés.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Loi des sinus', latex: '\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C}' },
+      { label: 'Loi des cosinus', latex: 'c^2 = a^2 + b^2 - 2ab\\cos C' },
+    ],
+    examples: [
+      {
+        title: 'Loi des sinus',
+        steps: [
+          { text: 'Dans un triangle, $A = 30°$, $B = 45°$ et $a = 6$ cm. On cherche $b$.' },
+          { text: '$\\frac{b}{\\sin 45°} = \\frac{6}{\\sin 30°}$.' },
+          { text: '$b = 6 \\times \\frac{\\sin 45°}{\\sin 30°} = 6 \\times \\frac{0{,}707}{0{,}5} \\approx 8{,}49$ cm.' },
+        ],
+      },
+      {
+        title: 'Loi des cosinus',
+        steps: [
+          { text: 'Deux côtés de 4 cm et 4 cm forment un angle de 60°.' },
+          { text: '$c^2 = 4^2 + 4^2 - 2 \\times 4 \\times 4 \\times \\cos 60°$.' },
+          { text: '$c^2 = 16 + 16 - 32 \\times 0{,}5 = 16$.' },
+          { text: '$c = 4$ cm : le triangle est équilatéral.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'Loi des sinus : côtés et sinus des angles opposés sont proportionnels.',
+      'Loi des cosinus : généralise Pythagore à tout triangle.',
+      'On choisit la loi selon les données connues.',
+      'Les angles doivent être en degrés avec la calculatrice réglée en degrés.',
+    ],
+    exercises: [
+      {
+        id: '5s-ts-ex1',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: 'Quelle relation traduit la loi des sinus ?',
+        choices: [
+          '$\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$',
+          '$a \\sin A = b \\sin B$',
+          '$a^2 = b^2 + c^2$',
+          '$\\frac{a}{\\cos A} = \\frac{b}{\\cos B}$',
+        ],
+        correctIndex: 0,
+        hint: 'Chaque côté est divisé par le sinus de l’angle opposé.',
+        solution: ['La loi des sinus s’écrit $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$.', 'Les côtés sont proportionnels aux sinus des angles opposés.'],
+      },
+      {
+        id: '5s-ts-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Un triangle a $A = 30°$, $B = 45°$ et $a = 6$ cm. Quelle est la longueur $b$ ? (arrondis à 0,01)',
+        answer: 8.49,
+        tolerance: 0.02,
+        unit: 'cm',
+        placeholder: 'b ≈ …',
+        hint: '$b = 6 \\times \\frac{\\sin 45°}{\\sin 30°}$.',
+        solution: ['$\\frac{b}{\\sin 45°} = \\frac{6}{\\sin 30°}$.', '$b = 6 \\times \\frac{0{,}7071}{0{,}5} \\approx 8{,}49$ cm.'],
+      },
+      {
+        id: '5s-ts-ex3',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Deux côtés mesurent 4 cm et 4 cm et l’angle compris vaut 60°. Quelle est la longueur du troisième côté ?',
+        answer: 4,
+        unit: 'cm',
+        placeholder: 'c = …',
+        hint: 'Utilise la loi des cosinus avec $\\cos 60° = 0{,}5$.',
+        solution: ['$c^2 = 4^2 + 4^2 - 2 \\times 4 \\times 4 \\times 0{,}5$', '$c^2 = 16 + 16 - 16 = 16$', '$c = 4$ cm.'],
+      },
+      {
+        id: '5s-ts-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Deux côtés mesurent 5 cm et 7 cm et forment un angle de 60°. Quelle est la longueur du troisième côté ? (arrondis à 0,01)',
+        answer: 6.24,
+        tolerance: 0.02,
+        unit: 'cm',
+        placeholder: 'c ≈ …',
+        hint: '$c^2 = 25 + 49 - 2 \\times 5 \\times 7 \\times 0{,}5$.',
+        solution: ['$c^2 = 5^2 + 7^2 - 2 \\times 5 \\times 7 \\times \\cos 60°$', '$c^2 = 25 + 49 - 70 \\times 0{,}5 = 39$', '$c = \\sqrt{39} \\approx 6{,}24$ cm.'],
+      },
+    ],
+  },
+  {
+    id: '5s-probabilites-esperance',
+    level: 5,
+    category: 'probabilites',
+    title: 'Espérance et jeux équitables',
+    subtitle: 'Calculer le gain moyen d’une expérience aléatoire',
+    duration: 30,
+    intro:
+      "L’espérance est le gain (ou la perte) moyen que l’on peut attendre en répétant une expérience un grand nombre de fois. Elle permet de savoir si un jeu est favorable au joueur, équitable, ou favorable à l’organisateur.",
+    objectives: [
+      'Calculer une espérance',
+      'Interpréter une espérance comme une moyenne à long terme',
+      'Reconnaître un jeu équitable',
+    ],
+    sections: [
+      {
+        heading: 'La formule',
+        body: [
+          "Si les valeurs possibles sont $x_1, x_2, \\dots, x_n$ avec les probabilités $p_1, \\dots, p_n$, alors $E = p_1x_1 + p_2x_2 + \\cdots + p_nx_n$.",
+          "L’espérance s’exprime dans la même unité que les gains (euros, points…).",
+        ],
+      },
+      {
+        heading: 'Jeu équitable',
+        body: [
+          "Un jeu est équitable si l’espérance du gain net est nulle. Si elle est positive pour le joueur, le jeu lui est favorable ; si elle est négative, il perd en moyenne.",
+          "Exemple : un dé rapporte 6 € si on fait 6, sinon rien. $E = \\frac{1}{6} \\times 6 = 1$ € par lancer.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Espérance', latex: 'E = \\sum p_i x_i' },
+      { label: 'Gain net', latex: '\\text{gain net} = \\text{gain brut} - \\text{mise}' },
+    ],
+    examples: [
+      {
+        title: 'Lancer de dé',
+        steps: [
+          { text: 'Un dé équilibré : on gagne 6 € si on obtient 6, sinon 0 €.' },
+          { text: '$P(6) = \\frac{1}{6}$ et $P(\\text{autre}) = \\frac{5}{6}$.' },
+          { text: '$E = \\frac{1}{6} \\times 6 + \\frac{5}{6} \\times 0 = 1$ €.' },
+          { text: 'En moyenne, le joueur gagne 1 € par lancer.' },
+        ],
+      },
+      {
+        title: 'Jeu avec mise',
+        steps: [
+          { text: 'Même jeu, mais la partie coûte 1,50 €.' },
+          { text: 'Gain net : $6 - 1{,}50 = 4{,}50$ € avec probabilité $\\frac{1}{6}$, sinon $-1{,}50$ €.' },
+          { text: '$E = \\frac{1}{6} \\times 4{,}5 + \\frac{5}{6} \\times (-1{,}5) = -0{,}50$ €.' },
+          { text: 'Le joueur perd en moyenne 0,50 € par partie : le jeu est défavorable.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      'L’espérance est une moyenne pondérée par les probabilités.',
+      'Sur un grand nombre de parties, le gain moyen se rapproche de l’espérance.',
+      'Un jeu est équitable si $E = 0$ pour le gain net.',
+      'La mise doit être retirée du gain brut.',
+    ],
+    exercises: [
+      {
+        id: '5s-es-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Quelle est l’espérance du résultat d’un dé équilibré à 6 faces ?',
+        answer: 3.5,
+        placeholder: 'E = …',
+        hint: 'Fais la moyenne des nombres de 1 à 6.',
+        solution: ['$E = \\frac{1}{6}(1+2+3+4+5+6) = \\frac{21}{6} = 3{,}5$.'],
+      },
+      {
+        id: '5s-es-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Un jeu rapporte 10 € avec une probabilité de 0,2 et 0 € sinon. Quelle est l’espérance du gain ?',
+        answer: 2,
+        unit: '€',
+        placeholder: 'E = …',
+        hint: '$0{,}2 \\times 10 + 0{,}8 \\times 0$.',
+        solution: ['$E = 0{,}2 \\times 10 + 0{,}8 \\times 0$', '$E = 2$ €.'],
+      },
+      {
+        id: '5s-es-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Un jeu a une espérance de gain net de $-0{,}50$ €. Que signifie-t-il ?',
+        choices: [
+          'Le joueur perd 0,50 € à chaque partie, à coup sûr',
+          'Le joueur perd en moyenne 0,50 € par partie',
+          'Le joueur gagne 0,50 € par partie',
+          'Le jeu est équitable',
+        ],
+        correctIndex: 1,
+        hint: 'L’espérance est une moyenne sur un grand nombre de parties, pas une certitude.',
+        solution: ['L’espérance est une moyenne théorique : sur un grand nombre de parties, la perte moyenne par partie tend vers 0,50 €.', 'Cela ne veut pas dire que le joueur perd exactement 0,50 € chaque fois.'],
+      },
+      {
+        id: '5s-es-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt:
+          'Une loterie vend 1 000 billets à 1 €. Un seul billet gagne 500 €. Quelle est l’espérance du gain net d’un joueur qui achète un billet ? (en euros, négatif si perte)',
+        answer: -0.5,
+        tolerance: 0.001,
+        unit: '€',
+        placeholder: 'E = …',
+        hint: 'Gain net : $499$ € avec probabilité $0{,}001$, $-1$ € avec probabilité $0{,}999$.',
+        solution: [
+          'Avec probabilité $\\frac{1}{1000}$, le gain net est $500 - 1 = 499$ €.',
+          'Sinon, il perd sa mise : $-1$ €.',
+          '$E = 0{,}001 \\times 499 + 0{,}999 \\times (-1) = 0{,}499 - 0{,}999 = -0{,}5$ €.',
+        ],
+      },
+    ],
+  },
+  {
+    id: '5s-racines-exposants',
+    level: 5,
+    category: 'racines',
+    title: 'Racines et exposants fractionnaires',
+    subtitle: 'Simplifier, rationnaliser et passer d’une écriture à l’autre',
+    duration: 30,
+    intro:
+      "Une racine carrée est une puissance d’exposant $\\frac{1}{2}$. Cette écriture unifie les règles de calcul et permet de simplifier des expressions qui, autrement, seraient lourdes. Savoir simplifier $\\sqrt{50}$ ou écrire $8^{2/3}$ fait gagner beaucoup de temps.",
+    objectives: [
+      'Simplifier une racine carrée',
+      'Utiliser les exposants fractionnaires',
+      'Rationnaliser un dénominateur simple',
+    ],
+    sections: [
+      {
+        heading: 'Simplifier une racine',
+        body: [
+          "On cherche le plus grand carré parfait dans le radicande : $\\sqrt{50} = \\sqrt{25 \\times 2} = \\sqrt{25} \\times \\sqrt{2} = 5\\sqrt{2}$.",
+          "On peut additionner des racines semblables : $\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$.",
+        ],
+      },
+      {
+        heading: 'Exposants fractionnaires',
+        body: [
+          "$a^{1/2} = \\sqrt{a}$ et plus généralement $a^{m/n} = \\sqrt[n]{a^m}$ (pour $a \\geq 0$).",
+          "Ainsi $8^{2/3} = \\sqrt[3]{8^2} = \\sqrt[3]{64} = 4$, ou encore $8^{2/3} = (8^{1/3})^2 = 2^2 = 4$.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Produit', latex: '\\sqrt{ab} = \\sqrt{a}\\,\\sqrt{b}' },
+      { label: 'Exposant fractionnaire', latex: 'a^{m/n} = \\sqrt[n]{a^m}' },
+      { label: 'Rationnalisation', latex: '\\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2}' },
+    ],
+    examples: [
+      {
+        title: 'Simplifier $\\sqrt{72}$',
+        steps: [
+          { text: 'On repère $72 = 36 \\times 2$.' },
+          { text: '$\\sqrt{72} = \\sqrt{36} \\times \\sqrt{2}$.' },
+          { text: '$= 6\\sqrt{2}$.' },
+        ],
+      },
+      {
+        title: 'Calculer $16^{3/4}$',
+        steps: [
+          { text: '$16^{3/4} = (16^{1/4})^3$.' },
+          { text: '$16^{1/4} = \\sqrt[4]{16} = 2$.' },
+          { text: '$2^3 = 8$.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      '$\\sqrt{a^2} = |a|$, pas simplement $a$.',
+      'On simplifie en extrayant les carrés parfaits.',
+      '$a^{1/2} = \\sqrt{a}$ et $a^{m/n} = \\sqrt[n]{a^m}$.',
+      '$\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ : on ne laisse pas de racine au dénominateur.',
+    ],
+    exercises: [
+      {
+        id: '5s-rc-ex1',
+        type: 'qcm',
+        difficulty: 'facile',
+        prompt: 'Quelle est l’écriture simplifiée de $\\sqrt{50}$ ?',
+        choices: ['$5\\sqrt{2}$', '$2\\sqrt{5}$', '$25\\sqrt{2}$', '$10\\sqrt{5}$'],
+        correctIndex: 0,
+        hint: '$50 = 25 \\times 2$.',
+        solution: ['$\\sqrt{50} = \\sqrt{25 \\times 2} = \\sqrt{25} \\times \\sqrt{2}$.', '$= 5\\sqrt{2}$.'],
+      },
+      {
+        id: '5s-rc-ex2',
+        type: 'calcul',
+        difficulty: 'moyen',
+        prompt: 'Calcule $8^{2/3}$.',
+        answer: 4,
+        placeholder: 'Ta réponse',
+        hint: '$8^{1/3} = 2$.',
+        solution: ['$8^{2/3} = (8^{1/3})^2$.', '$8^{1/3} = 2$ car $2^3 = 8$.', '$2^2 = 4$.'],
+      },
+      {
+        id: '5s-rc-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Quelle est l’écriture simplifiée de $\\sqrt{12} + \\sqrt{27}$ ?',
+        choices: ['$5\\sqrt{3}$', '$\\sqrt{39}$', '$13\\sqrt{3}$', '$6\\sqrt{3}$'],
+        correctIndex: 0,
+        hint: '$12 = 4 \\times 3$ et $27 = 9 \\times 3$.',
+        solution: ['$\\sqrt{12} = 2\\sqrt{3}$ et $\\sqrt{27} = 3\\sqrt{3}$.', '$2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$.'],
+      },
+      {
+        id: '5s-rc-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Calcule $(\\sqrt{3} + 1)(\\sqrt{3} - 1)$.',
+        answer: 2,
+        placeholder: 'Ta réponse',
+        hint: 'C’est $(a+b)(a-b) = a^2 - b^2$.',
+        solution: ['$(\\sqrt{3})^2 - 1^2 = 3 - 1$', '$= 2$.'],
+      },
+    ],
+  },
+  {
+    id: '5s-equations-second-degre',
+    level: 5,
+    category: 'equations',
+    title: 'Résoudre une équation du second degré',
+    subtitle: 'Discriminant, nombre de solutions et formule',
+    duration: 35,
+    intro:
+      "Résoudre $ax^2 + bx + c = 0$, c’est trouver les abscisses où la parabole coupe l’axe horizontal. Le discriminant $\\Delta$ indique combien de solutions existent, puis une formule donne leurs valeurs. C’est un outil central en sciences et en économie.",
+    objectives: [
+      'Calculer un discriminant',
+      'Déterminer le nombre de solutions',
+      'Appliquer la formule des racines',
+    ],
+    sections: [
+      {
+        heading: 'Le discriminant',
+        body: [
+          "$\\Delta = b^2 - 4ac$. Si $\\Delta > 0$ : deux solutions ; si $\\Delta = 0$ : une solution double ; si $\\Delta < 0$ : aucune solution réelle.",
+          "Graphiquement : la parabole coupe l’axe en deux points, le touche, ou ne le rencontre pas.",
+        ],
+      },
+      {
+        heading: 'La formule des racines',
+        body: [
+          "Quand $\\Delta \\geq 0$ : $x_{1} = \\frac{-b - \\sqrt{\\Delta}}{2a}$ et $x_{2} = \\frac{-b + \\sqrt{\\Delta}}{2a}$.",
+          "On peut vérifier avec la somme et le produit : $x_1 + x_2 = -\\frac{b}{a}$ et $x_1x_2 = \\frac{c}{a}$.",
+        ],
+      },
+    ],
+    formulas: [
+      { label: 'Discriminant', latex: '\\Delta = b^2 - 4ac' },
+      { label: 'Racines', latex: 'x_{1,2} = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}' },
+      { label: 'Somme et produit', latex: 'x_1 + x_2 = -\\dfrac{b}{a}, \\quad x_1x_2 = \\dfrac{c}{a}' },
+    ],
+    examples: [
+      {
+        title: 'Deux solutions',
+        steps: [
+          { text: 'Résoudre $x^2 - 3x - 10 = 0$.' },
+          { text: '$\\Delta = 9 + 40 = 49$, donc $\\sqrt{\\Delta} = 7$.' },
+          { text: '$x_1 = \\frac{3 - 7}{2} = -2$ et $x_2 = \\frac{3 + 7}{2} = 5$.' },
+          { text: 'Vérification : $(-2) + 5 = 3 = -\\frac{b}{a}$ et $(-2) \\times 5 = -10 = \\frac{c}{a}$.' },
+        ],
+      },
+      {
+        title: 'Aucune solution',
+        steps: [
+          { text: 'Résoudre $x^2 + x + 3 = 0$.' },
+          { text: '$\\Delta = 1 - 12 = -11 < 0$.' },
+          { text: 'Il n’y a pas de solution réelle : la parabole ne coupe pas l’axe des abscisses.' },
+        ],
+      },
+    ],
+    keyPoints: [
+      "Le signe de $\\Delta$ donne le nombre de solutions.",
+      'La formule des racines exige $\\Delta \\geq 0$.',
+      'La somme et le produit servent à vérifier.',
+      'Un discriminant négatif signifie : aucune solution réelle.',
+    ],
+    exercises: [
+      {
+        id: '5s-ed-ex1',
+        type: 'calcul',
+        difficulty: 'facile',
+        prompt: 'Calcule le discriminant de $3x^2 + 2x + 1$.',
+        answer: -8,
+        placeholder: 'Δ = …',
+        hint: '$a=3$, $b=2$, $c=1$.',
+        solution: ['$\\Delta = 2^2 - 4 \\times 3 \\times 1$', '$= 4 - 12 = -8$.', 'Comme $\\Delta < 0$, l’équation n’a pas de solution réelle.'],
+      },
+      {
+        id: '5s-ed-ex2',
+        type: 'saisie',
+        difficulty: 'moyen',
+        prompt: 'Quelle est la solution positive de l’équation $x^2 - 3x - 10 = 0$ ?',
+        answer: '5',
+        accept: ['x=5'],
+        placeholder: 'x = …',
+        hint: '$\\Delta = 49$.',
+        solution: ['$\\Delta = 9 + 40 = 49$ et $\\sqrt{\\Delta} = 7$.', '$x_1 = \\frac{3 - 7}{2} = -2$, $x_2 = \\frac{3 + 7}{2} = 5$.', 'La solution positive est 5.'],
+      },
+      {
+        id: '5s-ed-ex3',
+        type: 'qcm',
+        difficulty: 'moyen',
+        prompt: 'Combien de solutions réelles l’équation $x^2 + x + 3 = 0$ possède-t-elle ?',
+        choices: ['Aucune', 'Une seule', 'Deux', 'Une infinité'],
+        correctIndex: 0,
+        hint: 'Calcule $\\Delta$.',
+        solution: ['$\\Delta = 1 - 12 = -11$.', '$\\Delta < 0$ : aucune solution réelle, la parabole ne coupe pas l’axe des abscisses.'],
+      },
+      {
+        id: '5s-ed-ex4',
+        type: 'calcul',
+        difficulty: 'difficile',
+        prompt: 'Le produit de deux entiers consécutifs positifs vaut 56. Quel est le plus petit de ces deux entiers ?',
+        answer: 7,
+        placeholder: 'Ta réponse',
+        hint: 'Écris $n(n+1) = 56$, soit $n^2 + n - 56 = 0$.',
+        solution: [
+          'Soit $n$ le plus petit entier : $n(n+1) = 56$, donc $n^2 + n - 56 = 0$.',
+          '$\\Delta = 1 + 224 = 225$ et $\\sqrt{\\Delta} = 15$.',
+          '$n = \\frac{-1 + 15}{2} = 7$ (l’autre racine est négative).',
+          'Vérification : $7 \\times 8 = 56$.',
+        ],
+      },
+    ],
+  },
+];
