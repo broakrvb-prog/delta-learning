@@ -6,6 +6,7 @@ import { categoryInfo, levelInfo, useMeta } from '../lib/meta';
 import type { AttemptResult, Course, CourseSummary, Level } from '../lib/types';
 import { DifficultyBadge } from '../components/DifficultyBadge';
 import { ExercisePlayer } from '../components/ExercisePlayer';
+import { MathText } from '../components/MathText';
 
 export function Practice() {
   const { meta } = useMeta();
@@ -163,7 +164,7 @@ export function Practice() {
                   <div>
                     <span className="section-kicker">{categoryInfo(meta, course.category)?.label}</span>
                     <h2>{course.title}</h2>
-                    <p>{course.subtitle}</p>
+                    <p><MathText text={course.subtitle} /></p>
                   </div>
                   <Link to={`/cours/${course.id}`} className="btn btn-outline btn-sm">Lire le cours</Link>
                 </div>

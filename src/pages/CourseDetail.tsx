@@ -109,7 +109,7 @@ export function CourseDetail() {
                 <span className="badge badge-neutral">⏱ {course.duration} min</span>
               </div>
               <h1>{course.title}</h1>
-              <p className="course-subtitle">{course.subtitle}</p>
+              <p className="course-subtitle"><MathText text={course.subtitle} /></p>
               <div className="course-hero-actions">
                 <button type="button" className="btn btn-primary" onClick={goToExercises}>
                   Passer aux exercices
@@ -185,7 +185,7 @@ export function CourseDetail() {
               <h2>Exemples détaillés</h2>
               {course.examples.map((example) => (
                 <div className="example-card" key={example.title}>
-                  <h3>{example.title}</h3>
+                  <h3><MathText text={example.title} /></h3>
                   <ol>
                     {example.steps.map((step, stepIndex) => (
                       <li key={stepIndex}><MathText text={step.text} /></li>

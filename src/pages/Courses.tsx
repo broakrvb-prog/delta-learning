@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api, errorMessage } from '../lib/api';
 import { categoryInfo, levelInfo, useMeta } from '../lib/meta';
 import type { CourseSummary, Level } from '../lib/types';
+import { MathText } from '../components/MathText';
 
 export function Courses() {
   const { meta } = useMeta();
@@ -167,7 +168,7 @@ export function Courses() {
                   </div>
                   <span className="course-category" style={{ color: cat?.color }}>{cat?.label}</span>
                   <h2>{course.title}</h2>
-                  <p>{course.subtitle}</p>
+                  <p><MathText text={course.subtitle} /></p>
                   <div className="course-card-footer">
                     <span>⏱ {course.duration} min</span>
                     <span>✍ {course.exerciseCount} exercices</span>
